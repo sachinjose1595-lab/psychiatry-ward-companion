@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Psychiatry ward companion</title>
+<meta name="claude:search" content="A psychiatry reference for doctors covering basics, history taking and mental state examination, DSM-5-TR chapter summaries with ICD-10-CM codes, psychiatric effects of medical illnesses such as psoriasis and IBS, quizzes and case studies. Searchable, tabbed web app.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap">
+<style>
+/* layout: sticky tab bar with search, then list/detail columns of disclosure entries */
+:root{--bg:#f3f6f6;--card:#fff;--fg:#16262b;--mut:#566b72;--line:#d5e0e1;--accent:#0d6670;--soft:#e2f0f0;--warn:#98480f;--warnbg:#fbeee2;--good:#23693f;--bad:#a12d2d;--disp:'Newsreader',Georgia,serif;--body:'IBM Plex Sans',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f191c;--card:#172427;--fg:#e3eeee;--mut:#9cb2b7;--line:#2a3c41;--accent:#6fc6cc;--soft:#1d3538;--warn:#f0ad74;--warnbg:#36271a;--good:#7fd19d;--bad:#f09090;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f191c;--card:#172427;--fg:#e3eeee;--mut:#9cb2b7;--line:#2a3c41;--accent:#6fc6cc;--soft:#1d3538;--warn:#f0ad74;--warnbg:#36271a;--good:#7fd19d;--bad:#f09090;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.6 var(--body)}
+.wrap{max-width:900px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+h1,h2,h3{font-family:var(--disp);line-height:1.2;text-wrap:balance}
+h1{font-size:2rem;margin:24px 0 4px}h2{font-size:1.45rem;margin:28px 0 10px}h3{font-size:1.1rem;margin:18px 0 6px}
+.sub{color:var(--mut);margin:0 0 12px}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+header .wrap{padding-block:10px;display:flex;flex-direction:column;gap:8px}
+nav{display:flex;gap:6px;overflow-x:auto}
+nav a{white-space:nowrap;padding:5px 12px;border-radius:99px;text-decoration:none;color:var(--fg);border:1px solid var(--line);background:var(--card)}
+nav a[aria-current]{background:var(--accent);border-color:var(--accent);color:var(--card)}
+input,select{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;width:100%}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:8px 0;padding:0 14px}
+summary{cursor:pointer;padding:11px 0;font-weight:600}
+summary small{font-weight:400;color:var(--mut);margin-left:6px}
+details>div{padding-bottom:12px;min-width:0}
+ul{padding-left:20px;margin:6px 0}li{margin:3px 0}
+.lbl{font-weight:600;color:var(--accent);margin:10px 0 2px}
+.flag{background:var(--warnbg);color:var(--warn);border-radius:8px;padding:8px 12px;margin:10px 0}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:6px 10px 6px 0;text-align:left;vertical-align:top}
+td.code{font-variant-numeric:tabular-nums;color:var(--mut);white-space:nowrap}
+.scroll{overflow-x:auto}
+.chip{display:inline-block;background:var(--soft);color:var(--accent);border:0;border-radius:6px;padding:3px 9px;margin:2px 4px 2px 0;font:inherit;font-size:.9rem;cursor:pointer;text-decoration:none}
+button.opt{display:block;width:100%;text-align:left;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 12px;margin:6px 0;cursor:pointer}
+button.opt.right{border-color:var(--good);color:var(--good);font-weight:600}button.opt.wrong{border-color:var(--bad);color:var(--bad)}
+a{color:var(--accent)}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pt{margin:6px 0;padding:0 10px}.pt summary{padding:5px 0;font-weight:500;font-size:.9rem;color:var(--accent)}
+.dx{border-bottom:1px solid var(--line);padding:8px 0}.dxh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.dxh b{min-width:0}.dxc{flex:0 1 auto;max-width:45%;text-align:right;font-variant-numeric:tabular-nums;font-weight:600;font-size:.85rem;color:var(--accent);background:var(--soft);border-radius:6px;padding:1px 8px}
+footer{color:var(--mut);font-size:.85rem;border-top:1px solid var(--line);margin-top:32px;padding-block:16px 32px}
+</style>
+<style>body{margin:0}</style></head><body>
+<header><div class="wrap">
+<nav id="nav"><a href="#basics">Basics</a><a href="#disorders">Disorders</a><a href="#medical">Medical links</a><a href="#treatment">Treatment</a><a href="#quiz">Quiz and cases</a></nav>
+<input id="q" type="search" placeholder="Search: psoriasis, lithium, catatonia, F41.1" aria-label="Search the app">
+</div></header>
+<main class="wrap" id="main"></main>
+<footer class="wrap">For qualified clinicians and trainees. Summaries are original study notes, not DSM-5-TR criteria, and have not been peer reviewed. Confirm diagnoses in DSM-5-TR (American Psychiatric Association), codes in current ICD-10-CM, and drugs and doses in current prescribing references and local protocols. This app is not affiliated with the APA.</footer>
+<script src="data.js"></script>
+<script src="pointers.js"></script>
+<script src="app.js"></script>
+</body></html>
